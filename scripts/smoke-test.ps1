@@ -1,17 +1,25 @@
-# Launches the built Windows app, checks that it really works and leaves
-# screenshots behind. Needs administrator rights for the network session.
+# Launches the built Windows app, on CI after installing it with the setup
+# program, checks that it really works and leaves screenshots behind. Needs administrator rights for the network session.
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
 $inspect = '--remote-debugging-port=9222'
 $policy = 'HKLM:\Software\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments'
+
+$program = "$root/src-tauri/target/release/AppDaddy.exe"
 
 # WebView2 reads either of these. The machine-wide one is only for CI.
 $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = $inspect
 if ($env:CI) {
     New-Item $policy -Force | Out-Null
     New-ItemProperty $policy -Name 'AppDaddy.exe' -Value $inspect -Force | Out-Null
+
+    $setup = Get-Item "$root/src-tauri/target/release/bundle/nsis/*-setup.exe"
+    Start-Process $setup.FullName -ArgumentList '/S' -Wait
+    $program = "$env:LOCALAPPDATA\AppDaddy\AppDaddy.exe"
+    if (-not (Test-Path $program)) { throw "Setup did not install $program" }
+    Write-Host 'ok: setup installed the app'
 }
-$app = Start-Process "$root/src-tauri/target/release/AppDaddy.exe" -PassThru
+$app = Start-Process $program -PassThru
 
 function Wait-Until([string]$What, [int]$Seconds, [scriptblock]$Check) {
     $deadline = (Get-Date).AddSeconds($Seconds)

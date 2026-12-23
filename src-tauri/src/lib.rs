@@ -6,6 +6,8 @@ mod identity;
 mod model;
 mod rates;
 mod registry;
+#[cfg(target_os = "windows")]
+mod taskbar;
 
 use std::sync::mpsc::{Sender, channel};
 use std::sync::{Arc, Mutex};
@@ -57,6 +59,12 @@ fn installed_apps() -> Vec<InstalledApp> {
 pub fn run() {
     tauri::Builder::default()
         .setup(|app| {
+            #[cfg(target_os = "windows")]
+            for window in app.webview_windows().values() {
+                if let Err(err) = taskbar::set_icon(window.hwnd()?.0) {
+                    eprintln!("the taskbar icon could not be set: {err}");
+                }
+            }
             let shared: Arc<Mutex<Shared>> = Arc::default();
             let (control, commands) = channel();
             let handle = app.handle().clone();
