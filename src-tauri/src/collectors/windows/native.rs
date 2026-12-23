@@ -184,7 +184,9 @@ pub fn product_name(path: &Path) -> Option<String> {
     let product = version_string(&block, "ProductName");
     match product {
         Some(product) if !names_windows_itself(&product) => Some(product),
-        product => version_string(&block, "FileDescription").or(product),
+        Some(_) => version_string(&block, "FileDescription")
+            .or_else(|| Some(path.file_stem()?.to_string_lossy().into_owned())),
+        None => version_string(&block, "FileDescription"),
     }
 }
 

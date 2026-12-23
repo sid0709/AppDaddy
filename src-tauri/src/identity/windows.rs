@@ -69,11 +69,7 @@ pub fn resolve(processes: &[ProcessInput]) -> Vec<AppIdentity> {
             && process.package_family.is_none()
             && process.aumid.is_none();
         if identities[index].is_none() || (parent_gone && anonymous) {
-            identities[index] = Some(if process.exe.is_none() && !process.current_user {
-                system_identity(SYSTEM_NAME)
-            } else {
-                orphan_identity()
-            });
+            identities[index] = Some(orphan_identity());
         }
     }
 
@@ -127,7 +123,11 @@ pub fn resolve(processes: &[ProcessInput]) -> Vec<AppIdentity> {
 }
 
 fn system_identity_if_needed(process: &ProcessInput) -> Option<AppIdentity> {
-    let exe = process.exe.as_ref()?;
+    // The kernel's own processes run no file, and services hide theirs from
+    // users who are not administrators.
+    let Some(exe) = process.exe.as_ref() else {
+        return Some(system_identity(SYSTEM_NAME));
+    };
     is_system_path(&exe.to_string_lossy()).then(|| system_identity(SYSTEM_NAME))
 }
 
@@ -439,8 +439,15 @@ mod tests {
                 Some("Microsoft Windows Operating System"),
             ),
             process(2, Some(999), 5, r"C:\tools\worker.exe", &["worker.exe"], None),
+            ProcessInput {
+                pid: 4,
+                name: "Registry".to_string(),
+                current_user: true,
+                ..ProcessInput::default()
+            },
         ];
         let identities = resolve(&processes);
+        assert_eq!(identities[2].kind, AppKind::System);
         assert_eq!(identities[0].kind, AppKind::System);
         assert_eq!(identities[1].kind, AppKind::Orphan);
     }

@@ -69,8 +69,8 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always() && runner.os == 'Windows'
         with:
-          name: windows-screenshot
-          path: screenshot.png
+          name: windows-screenshots
+          path: screenshot-*.png
           if-no-files-found: ignore
       - uses: actions/upload-artifact@v7
         with:

@@ -182,6 +182,8 @@ fn main_index(members: &[&Measured]) -> usize {
             is_running_app,
             process.identity.source == Source::RunningApp,
             main_executable,
+            // Helpers that joined through another process are not the app.
+            !process.identity.source.is_inherited(),
             plain,
             top_level,
             Reverse(input.start_time),

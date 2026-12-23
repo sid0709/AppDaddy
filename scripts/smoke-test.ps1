@@ -1,7 +1,8 @@
-# Launches the built Windows app, checks that it really works and leaves a
-# screenshot behind. Needs administrator rights for the network session.
+# Launches the built Windows app, checks that it really works and leaves
+# screenshots behind. Needs administrator rights for the network session.
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
+$env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = '--remote-debugging-port=9222'
 $app = Start-Process "$root/src-tauri/target/release/AppDaddy.exe" -PassThru
 
 function Wait-Until([string]$What, [int]$Seconds, [scriptblock]$Check) {
@@ -25,13 +26,13 @@ try {
     }
     Wait-Until 'the network session is running' 10 { Test-Session }
 
-    # Enough passes for charts to have something to show.
-    Start-Sleep -Seconds 12
+    node "$PSScriptRoot/smoke-ui.mjs" $root
+    if ($LASTEXITCODE -ne 0) { throw 'The interface check failed' }
     Add-Type -AssemblyName System.Windows.Forms, System.Drawing
     $screen = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
     $image = New-Object System.Drawing.Bitmap $screen.Width, $screen.Height
     [System.Drawing.Graphics]::FromImage($image).CopyFromScreen(0, 0, 0, 0, $image.Size)
-    $image.Save("$root/screenshot.png")
+    $image.Save("$root/screenshot-desktop.png")
 
     [void]$app.CloseMainWindow()
     if (-not $app.WaitForExit(10000)) { throw 'AppDaddy did not close' }

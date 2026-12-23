@@ -47,7 +47,10 @@ pub fn read_signature(path: &Path) -> Signature {
     Signature {
         signed: status == 0,
         adhoc: false,
-        team: publisher.clone(),
+        // Microsoft signs far too much for it to say which app a helper is from.
+        team: publisher
+            .clone()
+            .filter(|publisher| !publisher.starts_with("Microsoft")),
         publisher,
     }
 }

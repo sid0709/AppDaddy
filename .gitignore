@@ -24,4 +24,4 @@ dist-ssr
 *.sw?
 
 # Left by scripts/smoke-test.ps1
-/screenshot.png
+/screenshot-*.png

@@ -67,7 +67,11 @@ impl PlatformCollector for WindowsCollector {
             let package = native::package_identity(pid);
             let restricted = package.is_none();
             let package = package.unwrap_or_default();
-            let exe = process.exe().map(PathBuf::from);
+            // Parts of the kernel, such as Registry, have an empty path.
+            let exe = process
+                .exe()
+                .filter(|exe| !exe.as_os_str().is_empty())
+                .map(PathBuf::from);
             let product_name = exe.as_deref().and_then(|exe| self.product_name(exe));
             let input = ProcessInput {
                 pid,
