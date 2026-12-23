@@ -11,7 +11,7 @@ Copy-Item $tests.executable "$folder/tests.exe"
 @echo off
 net session >nul 2>&1 && echo STILL ELEVATED> "$folder\out.txt" && exit
 "$folder\tests.exe" collectors::windows > "$folder\out.txt" 2>&1
-echo exit code %errorlevel%>> "$folder\out.txt"
+>> "$folder\out.txt" echo exit code %errorlevel%
 "@ | Set-Content -Encoding ascii "$folder/run.cmd"
 icacls $folder /grant '*S-1-5-32-545:(OI)(CI)M' | Out-Null
 
