@@ -47,8 +47,6 @@ async function evaluate(expression) {
   return result.value;
 }
 
-// Enough passes for rates, signatures and charts.
-await sleep(12_000);
 const request = JSON.stringify({ range: 0, ids: [], metrics: [] });
 const frame = await evaluate(`window.__TAURI_INTERNALS__.invoke("frame", { request: ${request} })`);
 const { apps, collectors } = frame.snapshot;

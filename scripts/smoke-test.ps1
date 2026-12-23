@@ -2,7 +2,15 @@
 # screenshots behind. Needs administrator rights for the network session.
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
-$env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = '--remote-debugging-port=9222'
+$inspect = '--remote-debugging-port=9222'
+$policy = 'HKLM:\Software\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments'
+
+# WebView2 reads either of these. The machine-wide one is only for CI.
+$env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = $inspect
+if ($env:CI) {
+    New-Item $policy -Force | Out-Null
+    New-ItemProperty $policy -Name 'AppDaddy.exe' -Value $inspect -Force | Out-Null
+}
 $app = Start-Process "$root/src-tauri/target/release/AppDaddy.exe" -PassThru
 
 function Wait-Until([string]$What, [int]$Seconds, [scriptblock]$Check) {
@@ -15,24 +23,32 @@ function Wait-Until([string]$What, [int]$Seconds, [scriptblock]$Check) {
     throw "Timed out: $What"
 }
 
+function Get-WebView {
+    Get-CimInstance Win32_Process -Filter "Name='msedgewebview2.exe' AND ParentProcessId=$($app.Id)"
+}
+
 function Test-Session {
     [bool](logman query -ets | Select-String -SimpleMatch "AppDaddy-$($app.Id)")
 }
 
 try {
     Wait-Until 'the window opened' 30 { $app.Refresh(); $app.MainWindowHandle -ne 0 }
-    Wait-Until 'WebView2 is drawing it' 30 {
-        Get-CimInstance Win32_Process -Filter "Name='msedgewebview2.exe' AND ParentProcessId=$($app.Id)"
-    }
+    Wait-Until 'WebView2 is drawing it' 30 { Get-WebView }
     Wait-Until 'the network session is running' 10 { Test-Session }
 
-    node "$PSScriptRoot/smoke-ui.mjs" $root
-    if ($LASTEXITCODE -ne 0) { throw 'The interface check failed' }
+    # Enough passes for rates, signatures and charts.
+    Start-Sleep -Seconds 12
     Add-Type -AssemblyName System.Windows.Forms, System.Drawing
     $screen = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
     $image = New-Object System.Drawing.Bitmap $screen.Width, $screen.Height
     [System.Drawing.Graphics]::FromImage($image).CopyFromScreen(0, 0, 0, 0, $image.Size)
     $image.Save("$root/screenshot-desktop.png")
+
+    node "$PSScriptRoot/smoke-ui.mjs" $root
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "WebView2 runs as: $((Get-WebView).CommandLine)"
+        throw 'The interface check failed'
+    }
 
     [void]$app.CloseMainWindow()
     if (-not $app.WaitForExit(10000)) { throw 'AppDaddy did not close' }
@@ -40,4 +56,5 @@ try {
     Write-Host 'ok: it closed and cleaned up'
 } finally {
     if (-not $app.HasExited) { $app.Kill() }
+    if ($env:CI) { Remove-ItemProperty $policy -Name 'AppDaddy.exe' }
 }
