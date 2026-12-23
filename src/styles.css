@@ -1,0 +1,31 @@
+/* The design's stylesheet, plus what a desktop window needs around it. */
+/* The page colour also shows when the window rubber-bands past its edges. */
+html{background-color:var(--bg)}
+body{margin:0}
+.th-light,.th-system{color-scheme:light;--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--heat:#6a4ce2;--bg:#E3E8EE;--bgimg:radial-gradient(1100px 620px at 18% -12%,#FFFFFF 0%,rgba(255,255,255,0) 62%),radial-gradient(900px 520px at 100% 0%,#F3F6F9 0%,rgba(243,246,249,0) 60%);--grid:rgba(24,38,56,0.05);--shell:rgba(255,255,255,0.40);--card:rgba(255,255,255,0.76);--card2:rgba(240,244,248,0.92);--line:rgba(18,28,40,0.08);--line2:rgba(18,28,40,0.15);--tx:#101720;--tx2:#45505C;--tx3:#5A6672;--tick:rgba(16,23,32,0.42);--tickSoft:rgba(16,23,32,0.14);--acc:#E0A21B;--accTx:#875800;--accSoft:rgba(224,162,27,0.16);--ok:#1C7A4D;--okSoft:rgba(28,122,77,0.11);--warn:#B3470A;--warnSoft:rgba(179,71,10,0.10);--sel:#121A24;--selTx:#FFFFFF;--shadow:0 1px 0 rgba(255,255,255,0.9) inset,0 12px 32px rgba(28,46,70,0.09);--blur:blur(18px) saturate(140%);--input:rgba(255,255,255,0.85);--hover:rgba(16,23,32,0.035)}
+.th-dark{color-scheme:dark;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--heat:#9887ef;--bg:#060709;--bgimg:radial-gradient(1000px 520px at 50% -22%,#16191E 0%,rgba(22,25,30,0) 70%);--grid:rgba(255,255,255,0.028);--shell:#0C0E11;--card:#14171B;--card2:#1A1E23;--line:rgba(255,255,255,0.06);--line2:rgba(255,255,255,0.12);--tx:#ECEFF2;--tx2:#AAB3BD;--tx3:#8F99A4;--tick:rgba(236,239,242,0.46);--tickSoft:rgba(236,239,242,0.13);--acc:#F2C14E;--accTx:#F2C14E;--accSoft:rgba(242,193,78,0.13);--ok:#5BD69A;--okSoft:rgba(91,214,154,0.12);--warn:#FF9C5E;--warnSoft:rgba(255,156,94,0.12);--sel:#ECEFF2;--selTx:#0C0E11;--shadow:0 1px 0 rgba(255,255,255,0.04) inset,0 18px 40px rgba(0,0,0,0.5);--blur:none;--input:#0F1215;--hover:rgba(255,255,255,0.035)}
+@media (prefers-color-scheme: dark){.th-system{color-scheme:dark;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--heat:#9887ef;--bg:#060709;--bgimg:radial-gradient(1000px 520px at 50% -22%,#16191E 0%,rgba(22,25,30,0) 70%);--grid:rgba(255,255,255,0.028);--shell:#0C0E11;--card:#14171B;--card2:#1A1E23;--line:rgba(255,255,255,0.06);--line2:rgba(255,255,255,0.12);--tx:#ECEFF2;--tx2:#AAB3BD;--tx3:#8F99A4;--tick:rgba(236,239,242,0.46);--tickSoft:rgba(236,239,242,0.13);--acc:#F2C14E;--accTx:#F2C14E;--accSoft:rgba(242,193,78,0.13);--ok:#5BD69A;--okSoft:rgba(91,214,154,0.12);--warn:#FF9C5E;--warnSoft:rgba(255,156,94,0.12);--sel:#ECEFF2;--selTx:#0C0E11;--shadow:0 1px 0 rgba(255,255,255,0.04) inset,0 18px 40px rgba(0,0,0,0.5);--blur:none;--input:#0F1215;--hover:rgba(255,255,255,0.035)}}
+a{color:var(--accTx)}a:hover{opacity:0.8}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input::placeholder{color:var(--tx3)}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%}
+.t th,.t td{border-bottom:1px solid var(--line)}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:none}
+.t tbody tr:hover>*{background:var(--hover)}
+.rail:hover{background:var(--hover)}.navactive:hover{background:transparent}
+.chip:hover{border-color:var(--line2)}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes pulse{0%{transform:scale(.294);opacity:1}70%,100%{transform:scale(1);opacity:0}}
+@keyframes scan{from{transform:translateX(-90px)}to{transform:translateX(100%)}}
+.rise{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}.pulse{position:relative}.pulse::before,.pulse::after{content:"";position:absolute;border-radius:50%}.pulse::before{inset:-12px;background:var(--okSoft);animation:pulse 1.8s ease-out infinite}.pulse::after{inset:0;background:inherit}.scan{animation:scan 4.5s linear infinite}
+.lift{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}.lift:hover{transform:translateY(-3px)}
+@media (max-width:900px){.navpill{display:none}.navactive{background:var(--sel)!important}.navcol{flex:1 1 100%!important;flex-direction:row!important;align-self:auto!important}.navrail{flex-direction:row!important;width:auto!important;flex:1;justify-content:space-around;border-radius:30px!important;padding:6px!important}.navrail>button{flex:1;min-width:0}.navspace{display:none}.navcol>.navround{width:54px!important;height:54px!important;flex:none}.page{padding:12px!important}.shell{border-radius:28px!important;padding:10px!important}}
+@media (max-width:640px){.navlogo{display:none!important}.hide-sm{display:none!important}.ylab{width:40px!important}.boxname{width:100%!important}.boxstat{width:auto!important}.hdr{padding:14px 16px!important}.page{padding:6px!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Looping motion above uses only transform and opacity, and large moving
+   drawings get their own layer, so the page around them is not repainted. */
+.layer{will-change:transform}
+/* A window left in the background updates without motion. */
+.calm *{transition:none!important}
+.calm .scan,.calm .pulse::before{animation-play-state:paused}

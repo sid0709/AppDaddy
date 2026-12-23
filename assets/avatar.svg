@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- The AppDaddy mark: a dad whose glasses are two gauges.
+       This is the master drawing. `npm run icons` builds every icon from it. -->
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFDB7A"/><stop offset="0.5" stop-color="#FBBE45"/><stop offset="1" stop-color="#F09A1A"/>
+    </linearGradient>
+    <radialGradient id="light" cx="0.5" cy="0" r="0.75">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.38"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#363C54"/><stop offset="1" stop-color="#151824"/>
+    </linearGradient>
+    <linearGradient id="lens" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E9EEF7"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#1F62F0"/><stop offset="1" stop-color="#45A6FF"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#009B76"/><stop offset="1" stop-color="#1FD6A0"/>
+    </linearGradient>
+    <filter id="lift" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#8A4B00" flood-opacity="0.34"/>
+    </filter>
+  </defs>
+
+  <g id="ground">
+    <rect width="1024" height="1024" fill="url(#gold)"/>
+    <rect width="1024" height="1024" fill="url(#light)"/>
+  </g>
+
+  <g id="mark">
+    <g filter="url(#lift)">
+      <!-- Glasses -->
+      <path d="M470 378 Q512 334 554 378" fill="none" stroke="#2C3147" stroke-width="42" stroke-linecap="round"/>
+      <circle cx="312" cy="404" r="181" fill="url(#ink)"/>
+      <circle cx="712" cy="404" r="181" fill="url(#ink)"/>
+
+      <!-- Moustache -->
+      <path fill="url(#ink)" d="M512 668
+        C542 618 610 600 668 627 C724 653 750 706 802 706 C842 706 868 680 874 636
+        C916 712 872 814 770 824 C674 833 576 792 512 728
+        C448 792 350 833 254 824 C152 814 108 712 150 636
+        C156 680 182 706 222 706 C274 706 300 653 356 627 C414 600 482 618 512 668 Z"/>
+    </g>
+
+    <!-- Left gauge -->
+    <g transform="translate(312 404)">
+      <circle r="136" fill="url(#lens)"/>
+      <path d="M-67.9 67.9 A96 96 0 1 1 67.9 67.9" fill="none" stroke="#D5DCE9" stroke-width="32" stroke-linecap="round"/>
+      <path d="M-67.9 67.9 A96 96 0 1 1 65.7 -70" fill="none" stroke="url(#blue)" stroke-width="32" stroke-linecap="round"/>
+      <g fill="#1A1D2B">
+        <circle r="32"/>
+        <path transform="rotate(-46.8)" d="M0 -17 L62 -8 A8 8 0 0 1 62 8 L0 17 Z"/>
+      </g>
+      <circle cx="-9" cy="-11" r="8" fill="#FFFFFF" fill-opacity="0.9"/>
+    </g>
+
+    <!-- Right gauge -->
+    <g transform="translate(712 404)">
+      <circle r="136" fill="url(#lens)"/>
+      <path d="M-67.9 67.9 A96 96 0 1 1 67.9 67.9" fill="none" stroke="#D5DCE9" stroke-width="32" stroke-linecap="round"/>
+      <path d="M-67.9 67.9 A96 96 0 1 1 65.7 -70" fill="none" stroke="url(#green)" stroke-width="32" stroke-linecap="round"/>
+      <g fill="#1A1D2B">
+        <circle r="32"/>
+        <path transform="rotate(-46.8)" d="M0 -17 L62 -8 A8 8 0 0 1 62 8 L0 17 Z"/>
+      </g>
+      <circle cx="-9" cy="-11" r="8" fill="#FFFFFF" fill-opacity="0.9"/>
+    </g>
+
+    <!-- Light catching the top of the frames and the moustache -->
+    <g fill="none" stroke="#FFFFFF" stroke-linecap="round">
+      <path d="M197 288 A163 163 0 0 1 368 251" stroke-width="9" stroke-opacity="0.3"/>
+      <path d="M597 288 A163 163 0 0 1 768 251" stroke-width="9" stroke-opacity="0.3"/>
+      <path d="M562 645 C592 626 630 626 662 641" stroke-width="9" stroke-opacity="0.22"/>
+      <path d="M362 641 C394 626 432 626 462 645" stroke-width="9" stroke-opacity="0.22"/>
+    </g>
+  </g>
+</svg>
