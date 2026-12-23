@@ -59,11 +59,15 @@ fn installed_apps() -> Vec<InstalledApp> {
 pub fn run() {
     tauri::Builder::default()
         .setup(|app| {
-            #[cfg(target_os = "windows")]
             for window in app.webview_windows().values() {
+                #[cfg(target_os = "windows")]
                 if let Err(err) = taskbar::set_icon(window.hwnd()?.0) {
                     eprintln!("the taskbar icon could not be set: {err}");
                 }
+                // Not earlier: WebView2 can take seconds to start, and until
+                // then the window is blank and does not respond, which makes
+                // the Windows taskbar settle for a generic icon.
+                window.show()?;
             }
             let shared: Arc<Mutex<Shared>> = Arc::default();
             let (control, commands) = channel();

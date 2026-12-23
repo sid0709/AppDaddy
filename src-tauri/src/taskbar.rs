@@ -1,4 +1,4 @@
-//! The icon on the Windows taskbar.
+//! The window's large icon on Windows, for the taskbar and Alt+Tab.
 
 use std::ffi::c_void;
 
@@ -11,8 +11,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
 };
 use windows::core::PCWSTR;
 
-/// Tauri only sets a window's small icon, for the title bar. The taskbar asks
-/// for the large one and shows a generic picture without it.
+/// Tauri only sets the small icon, for the title bar.
 ///
 /// Takes a raw handle because Tauri has its own version of the `windows` crate.
 pub fn set_icon(window: *mut c_void) -> windows::core::Result<()> {
