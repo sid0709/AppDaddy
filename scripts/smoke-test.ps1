@@ -40,7 +40,8 @@ function Test-Session {
 }
 
 try {
-    Wait-Until 'the window opened' 30 { $app.Refresh(); $app.MainWindowHandle -ne 0 }
+    # By title: Tauri also has an invisible helper window, which exists first.
+    Wait-Until 'the window opened' 30 { $app.Refresh(); $app.MainWindowTitle -eq 'AppDaddy' }
     Wait-Until 'WebView2 is drawing it' 30 { Get-WebView }
     Wait-Until 'the network session is running' 10 { Test-Session }
 
